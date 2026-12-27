@@ -60,3 +60,8 @@ select * from dbo.ETF where Codigo like '%BOVA%'
 select * from dbo.ETF_Historico where ETFID = 90
 
 select * from dbo.ETF_Historico 
+
+
+BACKUP DATABASE AssetsIndicators
+TO DISK = '/var/opt/mssql/AssetsIndicators.bak'
+WITH INIT, STATS = 10;

@@ -81,19 +81,19 @@ WITH
 
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-...Configurar Ambiente API
-...API Importar dados Setorial B3
-...API consultar segmento_classificacao
-...API consultar setor_economico
-...API consultar subsetor
-...API consultar segmento
-...API consultar empresas
+@...Configurar Ambiente API
+@...API Importar dados Setorial B3
+@...API consultar segmento_classificacao
+@...API consultar setor_economico
+@...API consultar subsetor
+@...API consultar segmento
+@...API consultar empresas
 
 .Tarefas
 ..Backend (API e banco de dados)
 @..API consultar IBovespa
 @..API consultar CDI Mensal/ Diário
-...API consultar dados ação cada empresa Yahoo Finance
+@...API consultar dados ação cada empresa Yahoo Finance
 ...API consultar risco Beta
 ...API consultar índice Sharpe
 ...API consultar rentabilidade estimada
