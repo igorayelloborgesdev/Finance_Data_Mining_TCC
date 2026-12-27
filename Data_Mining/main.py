@@ -15,6 +15,10 @@ from subsetor import importar_subsetor
 from segmento import importar_segmento
 from segmento_classificacao import importar_segmento_classificacao
 from empresa import importar_empresas
+from acao_historico import importar_cotahist
+from opcao_historico import importar_opcoes_cotahist
+from importar_etfs import importar_etfs
+from etf_historico_service import importar_etf_historico
 
 from ibov_service import (
     importar_ibov,
@@ -290,3 +294,131 @@ async def importar_empresas_excel(
             detail="Erro ao importar empresas."
         )        
         
+@app.post("/importar-cotahist")
+def importar_cotacoes(
+    arquivo: UploadFile = File(...)
+):
+
+    if (
+        not arquivo.filename
+        or not arquivo.filename.upper().endswith(".TXT")
+    ):
+        raise HTTPException(
+            status_code=400,
+            detail="Envie um arquivo TXT."
+        )
+
+    try:
+        return importar_cotahist(arquivo.file)
+
+    except ValueError as erro:
+        raise HTTPException(
+            status_code=400,
+            detail=str(erro)
+        )
+
+    except Exception:
+        raise HTTPException(
+            status_code=500,
+            detail="Erro ao importar cotações históricas."
+        )        
+        
+        
+@app.post("/importar-opcoes-cotahist")
+def importar_opcoes(
+    arquivo: UploadFile = File(...)
+):
+
+    if (
+        not arquivo.filename
+        or not arquivo.filename.upper().endswith(".TXT")
+    ):
+        raise HTTPException(
+            status_code=400,
+            detail="Envie um arquivo TXT."
+        )
+
+    try:
+        return importar_opcoes_cotahist(
+            arquivo.file
+        )
+
+    except ValueError as erro:
+        raise HTTPException(
+            status_code=400,
+            detail=str(erro)
+        )
+
+    except Exception:
+        raise HTTPException(
+            status_code=500,
+            detail="Erro ao importar opções históricas."
+        )        
+        
+@app.post("/importar-etfs")
+async def importar_etfs_csv(
+    arquivo: UploadFile = File(...),
+    simular: bool = Query(default=False)
+):
+    if (
+        not arquivo.filename
+        or not arquivo.filename.lower().endswith(".csv")
+    ):
+        raise HTTPException(
+            status_code=400,
+            detail="Envie um arquivo CSV."
+        )
+
+    try:
+        conteudo = await arquivo.read()
+
+        resultado = importar_etfs(
+            conteudo,
+            simular=simular
+        )
+
+        return resultado
+
+    except ValueError as erro:
+        raise HTTPException(
+            status_code=400,
+            detail=str(erro)
+        )
+
+    except Exception as erro:
+        raise HTTPException(
+            status_code=500,
+            detail=str(erro)
+        )
+     
+@app.post("/importar-etfs-cotahist")
+def importar_etfs_cotahist(
+    arquivo: UploadFile = File(...)
+):
+    if (
+        not arquivo.filename
+        or not arquivo.filename.upper().endswith(".TXT")
+    ):
+        raise HTTPException(
+            status_code=400,
+            detail="Envie um arquivo TXT do COTAHIST."
+        )
+
+    try:
+        resultado = importar_etf_historico(
+            arquivo.file
+        )
+
+        return resultado
+
+    except ValueError as erro:
+        raise HTTPException(
+            status_code=400,
+            detail=str(erro)
+        )
+
+    except Exception as erro:
+        raise HTTPException(
+            status_code=500,
+            detail=str(erro)
+        )     

@@ -11,7 +11,7 @@
             },
             "pathMappings": [
                 {
-                    "localRoot": "${workspaceFolder}/Back",
+                    "localRoot": "${workspaceFolder}/Data_Mining",
                     "remoteRoot": "/app"
                 }
             ],
