@@ -1,3 +1,46 @@
+Criar rede e conectar Container SQL Server com Jupyter
+
+##########################
+
+docker network create minha-rede
+
+##########################
+
+docker network connect minha-rede sqlserver
+
+##########################
+
+docker network inspect minha-rede
+
+##########################
+
+docker run --rm -it --name jupyter --network minha-rede -p 8888:8888 -v "${PWD}:/app" -w /app python:3.12 bash -c "pip install jupyter && jupyter notebook --ip=0.0.0.0 --port=8888 --no-browser --allow-root"
+
+##########################
+
+Abra outro PowerShell (sem fechar o Jupyter) e execute:
+
+docker exec -it jupyter bash
+
+##########################
+
+apt-get update
+apt-get install -y curl gnupg2 unixodbc unixodbc-dev
+
+curl -fsSL https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor -o /usr/share/keyrings/microsoft-prod.gpg
+
+echo "deb [arch=amd64 signed-by=/usr/share/keyrings/microsoft-prod.gpg] https://packages.microsoft.com/debian/12/prod bookworm main" > /etc/apt/sources.list.d/mssql-release.list
+
+apt-get update
+
+ACCEPT_EULA=Y apt-get install -y msodbcsql18
+
+pip install pyodbc pandas sqlalchemy
+
+##########################
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
 Limpar arquivos
 
 diskpart select vdisk file="C:\Users<Nome Usuário>\AppData\Local\Docker\wsl\data\ext4.vhdx" detach vdisk compact vdisk

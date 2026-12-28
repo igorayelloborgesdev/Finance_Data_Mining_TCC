@@ -65,3 +65,37 @@ select * from dbo.ETF_Historico
 BACKUP DATABASE AssetsIndicators
 TO DISK = '/var/opt/mssql/AssetsIndicators.bak'
 WITH INIT, STATS = 10;
+
+SELECT top 10 * from Acao_Historico
+
+WITH HistoricoMensal AS (
+    SELECT
+        Data,
+        Codigo,
+        Abertura,
+        Alta,
+        Baixa,
+        Fechamento,
+        Volume,
+        ROW_NUMBER() OVER (
+            PARTITION BY
+                Codigo,
+                YEAR(Data),
+                MONTH(Data)
+            ORDER BY Data DESC
+        ) AS Sequencia
+    FROM Acao_Historico
+)
+SELECT
+    Data,
+    Codigo,
+    Abertura,
+    Alta,
+    Baixa,
+    Fechamento,
+    Volume
+FROM HistoricoMensal
+WHERE Sequencia = 1
+ORDER BY Codigo, Data;
+
+select * from Acao_Historico where Codigo like '%PETR%' order by Data desc
