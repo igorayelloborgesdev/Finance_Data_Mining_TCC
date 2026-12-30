@@ -138,11 +138,11 @@ WITH
 @..API consultar CDI Mensal/ Diário
 @...API consultar dados ação cada empresa Yahoo Finance
 ...API consultar risco Beta
-...API consultar índice Sharpe
+@...API consultar índice Sharpe
 ...API consultar rentabilidade estimada
 ...API consultar ação super/ sub - estimada
 ...API consultar risco perda máxima
-...API atualizar CDI Mensal/ Diário
+@...API atualizar CDI Mensal/ Diário
 ...API atualizar IBovespa
 ...API atualizar dados ação cada empresa Yahoo Finance
 ...API consultar IPCA

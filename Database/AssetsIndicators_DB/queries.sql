@@ -98,4 +98,35 @@ FROM HistoricoMensal
 WHERE Sequencia = 1
 ORDER BY Codigo, Data;
 
-select * from Acao_Historico where Codigo like '%PETR%' order by Data desc
+select [Data],Fechamento from Acao_Historico where Codigo like '%PETR4%' order by Data desc
+
+SELECT DISTINCT
+    acaoHistorico.[Data] AS Data,
+    acaoHistorico.Fechamento AS Fechamento,
+    empresa.Nome,
+    empresa.Codigo,
+    acaoHistorico.Codigo AS CodigoAcao    
+FROM dbo.Empresa AS empresa
+INNER JOIN dbo.Acao_Historico AS acaoHistorico
+    ON empresa.Codigo =
+       LEFT(
+           acaoHistorico.Codigo,
+           PATINDEX('%[0-9]%', acaoHistorico.Codigo + '0123456789') - 1
+       )
+WHERE
+    acaoHistorico.Data >= '2004-01-01'
+    AND acaoHistorico.Data < '2004-04-01'
+ORDER BY
+    empresa.Codigo,
+    acaoHistorico.Codigo;
+
+select Valor from CDI_Diario    
+WHERE
+    Data >= '2004-01-01'
+    AND Data < '2004-04-01'
+
+
+select Fechamento from dbo.Acao_Historico where Codigo like '%BBDC4%' and Data = '2004-04-01'
+-- select Fechamento from dbo.Acao_Historico where Codigo like '%WEGE4%' and Data = '2004-04-02'
+
+select Fechamento from dbo.Acao_Historico where Codigo like '%BBDC4%' and Data > '2004-04-01' and Data < '2004-06-01'
