@@ -126,7 +126,7 @@ WHERE
     AND Data < '2004-04-01'
 
 
-select Fechamento from dbo.Acao_Historico where Codigo like '%BBDC4%' and Data = '2004-04-01'
+select Fechamento from dbo.Acao_Historico where Codigo like '%ALPA3%' and Data = '2004-04-01'
 -- select Fechamento from dbo.Acao_Historico where Codigo like '%WEGE4%' and Data = '2004-04-02'
 
-select Fechamento from dbo.Acao_Historico where Codigo like '%BBDC4%' and Data > '2004-04-01' and Data < '2004-06-01'
+select Fechamento, Data from dbo.Acao_Historico where Codigo like '%PETR3%' and Data > '2004-04-01' and Data < '2004-06-01'
